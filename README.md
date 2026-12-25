@@ -1,63 +1,69 @@
-# Next.js Framework Starter
+# Portfolio
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/next-starter-template)
+Webサイト制作の経歴とスキルを紹介するポートフォリオサイトです。
+React の View Transition による画面遷移と、文字が一文字ずつ表示されるアニメーションを実装しています。
 
-<!-- dash-content-start -->
+## ページ構成
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app). It's deployed on Cloudflare Workers as a [static website](https://developers.cloudflare.com/workers/static-assets/).
+| パス      | 内容                 |
+| :-------- | :------------------- |
+| `/`       | トップページ（ロゴ） |
+| `/about`  | 経歴の紹介           |
+| `/skills` | スキル一覧           |
 
-This template uses [OpenNext](https://opennext.js.org/) via the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare), which works by taking the Next.js build output and transforming it, so that it can run in Cloudflare Workers.
+ロゴをクリックすると、`/` → `/about` → `/skills` → `/` の順に移動します。
 
-<!-- dash-content-end -->
+## 主な特徴
 
-Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
+- **画面遷移アニメーション**: `<ViewTransition>` の共有要素トランジションで、ロゴがページ間をつなぎます。
+- **遷移後の演出**: View Transition の完了を待ってから、文字を順番に表示します。
+- **アクセシビリティ**: スクリーンリーダー向けに分割前の文章を用意し、`prefers-reduced-motion` 設定時は文字のアニメーションを無効にします。
+- **ダークモード**: OS の設定に合わせて配色が切り替わります。
+
+## 使用技術
+
+- Next.js 16（App Router）
+- React 19
+- TypeScript
+- Tailwind CSS 4 / CSS Modules
+- Cloudflare Workers（OpenNext Cloudflare adapter）
+- ESLint / Prettier
+
+## セットアップ
+
+Node.js 22 以上を推奨します。
 
 ```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/next-starter-template
-```
-
-A live public deployment of this template is available at [https://next-starter-template.templates.workers.dev](https://next-starter-template.templates.workers.dev)
-
-## Getting Started
-
-First, run:
-
-```bash
+git clone https://github.com/iotgsdh/portfolio.git
+cd portfolio
 npm install
-# or
-yarn install
-# or
-pnpm install
-# or
-bun install
-```
-
-Then run the development server (using the package manager of your choice):
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで http://localhost:3000 を開いてください。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## コマンド
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| コマンド             | 内容                                    |
+| :------------------- | :-------------------------------------- |
+| `npm run dev`        | 開発サーバーを起動                      |
+| `npm run build`      | Next.js の本番ビルド                    |
+| `npm run check`      | ビルドと型チェック                      |
+| `npm run preview`    | Cloudflare Workers の環境でローカル確認 |
+| `npm run deploy`     | Cloudflare Workers へデプロイ           |
+| `npm run cf-typegen` | Cloudflare の型定義を生成               |
 
-## Deploying To Production
+## ディレクトリ構成
 
-| Command                           | Action                                       |
-| :-------------------------------- | :------------------------------------------- |
-| `npm run build`                   | Build your production site                   |
-| `npm run preview`                 | Preview your build locally, before deploying |
-| `npm run build && npm run deploy` | Deploy your production site to Cloudflare    |
-| `npm wrangler tail`               | View real-time logs for all Workers          |
+```
+src/
+├── app/          # 各ページとレイアウト
+├── components/   # Logo、TypingText、TypingStage
+├── constants/    # View Transition の共有名
+├── hooks/        # useAfterViewTransition
+└── types/        # 型定義
+```
 
-## Learn More
+## コミットメッセージ
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+`feat:` `fix:` `docs:` などのプレフィックスを付けます。一覧は [`.gitmessage.txt`](./.gitmessage.txt) を参照してください。
